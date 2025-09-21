@@ -33,15 +33,15 @@ let bigIntNum = BigInt(9007199254741991); // big integer
 // Non-Primitive Data Types : are more complex data types in JavaScript
 // 1. Object : represents a collection of key-value pairs
 let obj = {
-    name: "Alice",
-    age: 30,
-    isStudent: false,
-    address: {
-        street: "123 Main St",
-        city: "Wonderland"
-    },
-    hobbies: ["reading", "traveling", "swimming"],
-    school_name: "XYZ University",
+  name: "Alice",
+  age: 30,
+  isStudent: false,
+  address: {
+    street: "123 Main St",
+    city: "Wonderland"
+  },
+  hobbies: ["reading", "traveling", "swimming"],
+  school_name: "XYZ University",
 }; // object
 
 console.log(obj.name, obj.age, obj.address.city,)
@@ -89,11 +89,11 @@ console.log(! (a > 0)); // not operator always evaluates to true if the operand 
 // Conditional Statements : are used to perform different actions based on different conditions
 // if statement : is used to execute a block of code if a specified condition is true
 if (a > b) {
-    console.log("a is greater than b");
+  console.log("a is greater than b");
 } else if (a < b) {
-    console.log("a is less than b");
+  console.log("a is less than b");
 } else {
-    console.log("a is equal to b");
+  console.log("a is equal to b");
 }
 
 if (a > b && a > c) {
@@ -103,6 +103,17 @@ if (a > b && a > c) {
 } else {
   console.log("c is greater");
 }
+
+// Ternary Operator: is a shorthand for if-else statement
+let max = (a > b) ? a : b;
+console.log("max is", max);
+
+// nullish coalescing
+let username = null;
+let defaultName = "Guest";
+let displayName = username ?? defaultName;
+
+console.log(displayName);
 
 // Falsy values in JavaScript : false, 0, "", null, undefined, NaN
 // Truthy values in JavaScript : all values that are not falsy
@@ -177,15 +188,15 @@ for (let i = 5; i > 0; i--) {
 // while loop : is used to execute a block of code as long as a specified condition is true
 let j = 0;
 while (j < 5) {
-    console.log(j);
-    j++;
+  console.log(j);
+  j++;
 }
 
 // do while loop : is used to execute a block of code at least once and then repeatedly as long as a specified condition is true
 let k = 0;
 do {
-    console.log(k);
-    k++;
+  console.log(k);
+  k++;
 } while (k < 5);
 
 
@@ -215,3 +226,65 @@ let sum = (a, b) => a + b;
 
 console.log(sum(2, 3));
 
+
+// Objects
+
+let student = {
+  name: "Alice",
+  age: 20,
+  isEnrolled: true,
+  courses: ["Math", "Science", "History"],
+  address: {
+    street: "123 Main St",
+    city: "Wonderland",
+    zip: "12345"
+  },
+  greet: function() {
+    console.log("Hello, my name is " + this.name);
+  },
+  'first name': 'kunal'
+}
+
+console.log(student.name); // accessing object property using dot notation
+console.log(student['first name']); // accessing object property using bracket notation
+console.log(student['address']['city'])
+console.log(student.greet()); // calling object method
+
+delete student.age // deleting object property
+console.log(student);
+
+let fruit = 'orange'
+
+let bag = {
+  [fruit]: 5, // the name of the property is taken from the variable fruit
+};
+
+// value shorthand property
+let x = 10;
+let y = 20;
+
+let point = { x, y }; // {x : x, y: y}
+console.log(point);
+
+// in operator: is used to check if a property exists in an object
+console.log('name' in student); // true
+
+// loop on object key
+for (let a in student) {
+  console.log(a, student[a]);
+}
+
+//destructuring objects
+let { name: studentName, isEnrolled, courses, address} = student;
+console.log(isEnrolled, courses, address, studentName);
+
+function test({name, age}, param2) { // test({name: 'kunal', age: 25})
+  console.log(name, age);
+  console.log(param2);
+}
+test({name: 'kunal', age: 25}, {test: true});
+
+// destructuring arrays
+let colors = ['red', 'green', 'blue'];
+let [firstColor, secondColor, thirdColor] = colors;
+console.log(firstColor, secondColor, thirdColor);
